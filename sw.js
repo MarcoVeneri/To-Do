@@ -20,57 +20,28 @@ const SHELL=[
   "/To-Do/hub-todo-512-v8.png?v=65"
 ];
 
-self.addEventListener("install",event=>{
-  event.waitUntil((async()=>{
-    const cache=await caches.open(CACHE);
-    for(const url of SHELL){
-      try{
-        const r=await fetch(url,{cache:"no-store",credentials:"same-origin"});
-        if(r.ok) await cache.put(url,r.clone());
-      }catch(_){}
-    }
-    await self.skipWaiting();
-  })());
-});
 
-self.addEventListener("activate",event=>{
-  event.waitUntil((async()=>{
-    const keys=await caches.keys();
-    await Promise.all(keys.filter(k=>k.startsWith("marco-todo-")&&k!==CACHE).map(k=>caches.delete(k)));
-    await self.clients.claim();
-  })());
-});
-
-self.addEventListener("fetch",event=>{
-  if(event.request.method!=="GET") return;
-  const url=new URL(event.request.url);
-  if(url.origin!==self.location.origin) return;
-
-  if(event.request.mode==="navigate"){
-    event.respondWith((async()=>{
-      try{
-        const r=await fetch(event.request,{cache:"no-store",credentials:"same-origin"});
-        if(r.ok){
-          const c=await caches.open(CACHE);
-          c.put("/To-Do/index.html",r.clone()).catch(()=>{});
-          return r;
-        }
-      }catch(_){}
-      return (await caches.match("/To-Do/index.html")) || (await caches.match("/To-Do/")) || Response.error();
-    })());
-    return;
-  }
-
-  event.respondWith((async()=>{
-    try{
-      const r=await fetch(event.request,{cache:"no-store",credentials:"same-origin"});
-      if(r.ok){
-        const c=await caches.open(CACHE);
-        c.put(event.request,r.clone()).catch(()=>{});
-      }
-      return r;
-    }catch(_){
-      return (await caches.match(event.request,{ignoreSearch:true})) || Response.error();
-    }
-  })());
+const FAST_CACHE=CACHE+"-fast1";
+const scope=new URL(self.registration.scope);
+const keyFor=req=>req.mode==="navigate"?new URL("index.html",scope).href:req;
+self.addEventListener("install",e=>e.waitUntil((async()=>{
+ const c=await caches.open(FAST_CACHE);
+ await Promise.allSettled(SHELL.map(async path=>{const url=new URL(path,scope);const res=await fetch(url,{cache:"reload"});if(res.ok){await c.put(url,res.clone());if(url.pathname===scope.pathname||url.pathname===scope.pathname+"index.html")await c.put(new URL("index.html",scope),res.clone());}}));
+ await self.skipWaiting();
+})()));
+self.addEventListener("activate",e=>e.waitUntil((async()=>{
+ await Promise.all((await caches.keys()).filter(k=>k.startsWith("marco-todo-")&&k!==FAST_CACHE).map(k=>caches.delete(k)));
+ await self.clients.claim();
+})()));
+self.addEventListener("fetch",e=>{
+ const req=e.request,u=new URL(req.url);
+ if(req.method!=="GET"||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
+ const data=/\\.json$/i.test(u.pathname);
+ const key=data?u.origin+u.pathname:keyFor(req);
+ const c=caches.open(FAST_CACHE);
+ const live=c.then(async cache=>{const res=await fetch(req,{cache:data?"no-store":"no-cache"});if(res.ok)await cache.put(key,res.clone());return res;});
+ const cached=c.then(cache=>cache.match(key));
+ if(data){e.respondWith(live.catch(async()=>await cached||Response.error()));return;}
+ e.waitUntil(live.then(()=>{},()=>{}));
+ e.respondWith(cached.then(hit=>hit||live).catch(()=>Response.error()));
 });
