@@ -60,10 +60,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--trace-blue)!imp
  .addRow,body.noteEntryActive .addRow{width:min(calc(100% - 48px),1072px)!important;max-width:1072px!important}
 }
 
-/* One continuous priority stripe per task; no dots. */
+/* One short centered priority stripe per task; no dots. */
 #activeList .taskRow{position:relative!important;padding-left:14px!important;background:var(--trace-panel)!important;border-left:0!important;box-shadow:none!important}
 #activeList .taskRow.urgent{background:var(--trace-redbg)!important}
 #activeList .taskRow::before{content:none!important;display:none!important}
-#activeList .taskRow::after{content:""!important;display:block!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:4px!important;height:auto!important;border-radius:0!important;transform:none!important;box-shadow:none!important;background:var(--trace-green)!important;pointer-events:none!important}
+#activeList .taskRow::after{content:""!important;display:block!important;position:absolute!important;left:0!important;top:50%!important;bottom:auto!important;width:4px!important;height:26px!important;border-radius:3px!important;transform:translateY(-50%)!important;box-shadow:none!important;background:var(--trace-green)!important;pointer-events:none!important}
 #activeList .taskRow.urgent::after{background:var(--trace-red)!important}
 #activeList .taskRow .checkCircle{border:2px solid var(--trace-green)!important;color:var(--trace-green)!important}
