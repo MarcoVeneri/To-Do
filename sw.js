@@ -1,4 +1,4 @@
-const VERSION="66";
+const VERSION="67";
 const CACHE=`marco-todo-root-v${VERSION}`;
 const SHELL=[
   "/To-Do/",
@@ -10,6 +10,7 @@ const SHELL=[
   "/To-Do/theme-soft.css?v=1",
   "/To-Do/compact-layout.css?v=3",
   "/To-Do/priority-colors.css?v=1",
+  "/To-Do/trace-ui.css?v=1",
   "/To-Do/config.js?v=1.0.0",
   "/To-Do/app.js?v=1.0.4",
   "/To-Do/interaction-fix.js?v=1.0.2",
@@ -41,6 +42,7 @@ self.addEventListener("fetch",e=>{
  const c=caches.open(FAST_CACHE);
  const live=c.then(async cache=>{const res=await fetch(req,{cache:data?"no-store":"no-cache"});if(res.ok)await cache.put(key,res.clone());return res;});
  const cached=c.then(cache=>cache.match(key));
+ if(req.mode==="navigate"){e.respondWith(live.catch(async()=>await cached||Response.error()));return;}
  if(data){e.respondWith(live.catch(async()=>await cached||Response.error()));return;}
  e.waitUntil(live.then(()=>{},()=>{}));
  e.respondWith(cached.then(hit=>hit||live).catch(()=>Response.error()));

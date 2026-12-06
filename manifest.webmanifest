@@ -5,6 +5,6 @@
   "start_url": "/To-Do/?pwa=20261015-2",
   "scope": "/To-Do/",
   "display": "standalone",
-  "background_color": "#9fd8ff",
-  "theme_color": "#5cb1fa"
+  "background_color": "#e6edf5",
+  "theme_color": "#132b4c"
 }
