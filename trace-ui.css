@@ -69,7 +69,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--trace-blue)!imp
 #activeList .taskRow .checkCircle{border:2px solid var(--trace-green)!important;color:var(--trace-green)!important}
 
 /* Desktop workspace — deliberately independent of the mobile UI. */
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 780px) {
  :root{--desk-bg:#f3f5f8;--desk-card:#fff;--desk-text:#182231;--desk-muted:#64748b;--desk-border:#e2e7ee;--desk-soft:#f5f7fa;--desk-accent:#2563eb}
  html,body{background:var(--desk-bg)!important;color:var(--desk-text)!important}
  .shell{width:min(100%,1440px)!important;max-width:1440px!important;margin:auto!important}
@@ -103,6 +103,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--trace-blue)!imp
  .emptyState{background:var(--desk-card)!important;padding:40px 20px!important}
  .completeBtn,.restoreBtn,.deleteCompletedBtn,.connectionBtn,.addBtn,.urgentBtn{cursor:pointer}
 }
-@media (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-color-scheme:dark){
+@media (min-width:780px) and (prefers-color-scheme:dark){
  :root{--desk-bg:#10151e;--desk-card:#1a222f;--desk-text:#f0f3f8;--desk-muted:#a8b5c7;--desk-border:#303c4d;--desk-soft:#242e3d;--desk-accent:#3478ee}
+}
+
+@media(min-width:780px){
+ .shell .app{grid-template-columns: minmax(0,1fr) minmax(250px,.42fr)!important;grid-template-rows:auto auto 1fr!important;gap:26px!important}
+ .app .header{background:#172b46!important;border-radius:22px!important;padding:28px 32px!important;border:0!important}
+ .app .header h1{color:#fff!important;font-size:42px!important}
+ .app .header .subtitle,.app .header .syncStatus{color:#d5e0ef!important}
+ .app .header .connectionBtn,.app .header .avatar{background:#ffffff18!important;color:white!important}
+ .app .todoSection{grid-column:1!important;grid-row:3!important}
+ .app .completedSection{grid-column:2!important;grid-row:3!important}
+ .app .addRow{grid-column:1/-1!important;grid-row:2!important}
+ .app:has(.completedSection[hidden]) .todoSection{grid-column:1/-1!important}
+ #activeList{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:14px!important}
+ #activeList .taskRow,#activeList .taskRow.urgent{border:1px solid var(--desk-border)!important;border-radius:12px!important;background:var(--desk-soft)!important;min-height:60px!important}
+ #activeList .taskRow:last-child{border-bottom:1px solid var(--desk-border)!important}
 }
