@@ -80,6 +80,19 @@
  #activeList .taskRow:last-child{border-bottom:1px solid var(--desk-border)!important}
 }
 
+
+@media(min-width:780px){
+ .shell .app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important}
+ .app .todoSection,.app .completedSection{grid-column:1/-1!important}
+ .app .completedSection{grid-row:4!important}
+ .todoSection:before{display:none!important}
+ #activeList{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;gap:16px!important}
+ #activeList:before,#activeList:after{display:block!important;grid-row:1;position:static!important;padding:10px 12px;font-weight:700;font-size:17px;background:none!important;border:0!important}
+ #activeList:before{content:"Urgenti";grid-column:1;color:#c43d4d}
+ #activeList:after{content:"Non urgenti";grid-column:2;color:#218653}
+ #activeList .taskRow.urgent{grid-column:1;grid-row:var(--desktop-task-row,auto)}
+ #activeList .taskRow:not(.urgent){grid-column:2;grid-row:var(--desktop-task-row,auto)}
+}
 </style>
 </head>
 <body>
@@ -129,5 +142,6 @@
   <script src="./interaction-fix.js?v=1.0.2"></script>
   <script src="./row-cleanup.js?v=1"></script>
   <script>(()=>{const desktopSync=document.getElementById('desktopSyncText'),sync=document.getElementById('syncStatus');const updateSync=()=>{if(desktopSync&&sync)desktopSync.textContent=sync.textContent};new MutationObserver(updateSync).observe(sync,{childList:true,characterData:true,subtree:true});updateSync()})();</script>
+<script>(()=>{const list=document.getElementById('activeList');const layout=()=>{let urgent=2,normal=2;for(const row of list.querySelectorAll('.taskRow')){row.style.setProperty('--desktop-task-row',row.classList.contains('urgent')?urgent++:normal++);}};new MutationObserver(layout).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});layout()})();</script>
 </body>
 </html>
