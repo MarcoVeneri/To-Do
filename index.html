@@ -23,8 +23,64 @@
   <link rel="stylesheet" href="./compact-layout.css?v=3">
   <link rel="stylesheet" href="./priority-colors.css?v=1">
   <script src="./config.js?v=1.0.0"></script>
-<link rel="stylesheet" href="./trace-ui.css?v=6">
-<meta name="trace-ui-build" content="6">
+<link rel="stylesheet" href="./trace-ui.css?v=7">
+<meta name="trace-ui-build" content="7">
+<style id="desktop-workspace-v7">
+/* Desktop workspace — deliberately independent of the mobile UI. */
+@media (min-width: 780px) {
+ :root{--desk-bg:#f3f5f8;--desk-card:#fff;--desk-text:#182231;--desk-muted:#64748b;--desk-border:#e2e7ee;--desk-soft:#f5f7fa;--desk-accent:#2563eb}
+ html,body{background:var(--desk-bg)!important;color:var(--desk-text)!important}
+ .shell{width:min(100%,1440px)!important;max-width:1440px!important;margin:auto!important}
+ .shell .app{box-sizing:border-box!important;max-width:none!important;display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)!important;grid-template-rows:auto auto auto;gap:24px!important;padding:40px clamp(28px,4vw,64px) 48px!important;align-content:start!important;align-items:start!important}
+ .app .header{grid-column:1/-1;grid-row:1;margin:0!important;padding:0 0 12px!important;background:transparent!important;color:var(--desk-text)!important;border-radius:0!important;border-bottom:1px solid var(--desk-border)!important;box-shadow:none!important}
+ .header h1{font-size:38px!important;font-weight:750!important;letter-spacing:-.045em!important;color:var(--desk-text)!important}
+ .header h1:after{content:none!important}
+ .header .subtitle,.header .syncStatus{color:var(--desk-muted)!important;font-size:13px!important}
+ .header .subtitle{font-size:15px!important}
+ .header .connectionBtn,.header .avatar{background:var(--desk-card)!important;color:var(--desk-text)!important;border-radius:14px!important;box-shadow:none!important}
+ .header .connectionBtn{border:1px solid var(--desk-border)!important}
+ .app .addRow,body.noteEntryActive .app .addRow{grid-column:1/-1;grid-row:2;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:10px!important;border-radius:18px!important;border:1px solid var(--desk-border)!important;background:var(--desk-card)!important;box-shadow:0 4px 16px #15233b08!important}
+ .addRow input{height:48px!important;background:var(--desk-soft)!important;border:0!important;border-radius:11px!important;color:var(--desk-text)!important;padding:0 16px!important}
+ .addRow .urgentBtn{background:var(--desk-soft)!important;border-color:var(--desk-border)!important;color:var(--desk-muted)!important;border-radius:12px!important}
+ .addRow .urgentBtn.active{background:#b92e40!important;color:white!important}
+ .addRow .addBtn{background:var(--desk-accent)!important;border-radius:12px!important}
+ .app .todoSection,.app .completedSection{grid-row:3;min-width:0!important;background:var(--desk-card)!important;border:1px solid var(--desk-border)!important;border-radius:20px!important;box-shadow:0 4px 20px #15233b07!important;overflow:hidden!important;margin:0!important}
+ .app:has(.completedSection[hidden]) .todoSection{grid-column:1/-1!important}
+ .todoSection:before{content:"Da fare";background:transparent!important;color:var(--desk-text)!important;font-size:21px!important;letter-spacing:-.025em!important;padding:20px 24px!important;border-bottom:1px solid var(--desk-border)}
+ .completedHead{background:transparent!important;padding:14px 20px!important;border-bottom:1px solid var(--desk-border)!important;min-height:64px!important;box-sizing:border-box}
+ .completedHead h2{color:var(--desk-text)!important;text-transform:none!important;letter-spacing:-.025em!important;font-size:21px!important}
+ .deleteCompletedBtn{background:var(--desk-soft)!important;color:var(--desk-muted)!important;border:1px solid var(--desk-border)!important;border-radius:10px!important}
+ #activeList .taskRow,#activeList .taskRow.urgent,.completedList .completedRow{background:var(--desk-card)!important;min-height:62px!important;border-bottom:1px solid var(--desk-border)!important}
+ #activeList .taskRow{padding:0 16px 0 24px!important}
+ #activeList .taskRow:after{left:10px!important;height:24px!important;width:3px!important}
+ #activeList .taskRow:hover,.completedList .completedRow:hover{background:var(--desk-soft)!important}
+ #activeList .taskRow:last-child,.completedList .completedRow:last-child{border-bottom:0!important}
+ .taskText{font-size:16px!important;font-weight:550!important;color:var(--desk-text)!important;overflow-wrap:anywhere}
+ .completedText{color:var(--desk-muted)!important;overflow-wrap:anywhere}
+ .completedList .completedRow{padding-inline:20px!important}
+ .emptyState{background:var(--desk-card)!important;padding:40px 20px!important}
+ .completeBtn,.restoreBtn,.deleteCompletedBtn,.connectionBtn,.addBtn,.urgentBtn{cursor:pointer}
+}
+@media (min-width:780px) and (prefers-color-scheme:dark){
+ :root{--desk-bg:#10151e;--desk-card:#1a222f;--desk-text:#f0f3f8;--desk-muted:#a8b5c7;--desk-border:#303c4d;--desk-soft:#242e3d;--desk-accent:#3478ee}
+}
+
+@media(min-width:780px){
+ .shell .app{grid-template-columns: minmax(0,1fr) minmax(250px,.42fr)!important;grid-template-rows:auto auto 1fr!important;gap:26px!important}
+ .app .header{background:#172b46!important;border-radius:22px!important;padding:28px 32px!important;border:0!important}
+ .app .header h1{color:#fff!important;font-size:42px!important}
+ .app .header .subtitle,.app .header .syncStatus{color:#d5e0ef!important}
+ .app .header .connectionBtn,.app .header .avatar{background:#ffffff18!important;color:white!important}
+ .app .todoSection{grid-column:1!important;grid-row:3!important}
+ .app .completedSection{grid-column:2!important;grid-row:3!important}
+ .app .addRow{grid-column:1/-1!important;grid-row:2!important}
+ .app:has(.completedSection[hidden]) .todoSection{grid-column:1/-1!important}
+ #activeList{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:14px!important}
+ #activeList .taskRow,#activeList .taskRow.urgent{border:1px solid var(--desk-border)!important;border-radius:12px!important;background:var(--desk-soft)!important;min-height:60px!important}
+ #activeList .taskRow:last-child{border-bottom:1px solid var(--desk-border)!important}
+}
+
+</style>
 </head>
 <body>
   <div class="aurora auroraA"></div><div class="aurora auroraB"></div><div class="aurora auroraC"></div>
