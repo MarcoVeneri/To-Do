@@ -1,4 +1,4 @@
-const VERSION="73";
+const VERSION="74";
 const CACHE=`marco-todo-root-v${VERSION}`;
 const SHELL=[
   "/To-Do/",
@@ -10,7 +10,7 @@ const SHELL=[
   "/To-Do/theme-soft.css?v=1",
   "/To-Do/compact-layout.css?v=3",
   "/To-Do/priority-colors.css?v=1",
-  "/To-Do/trace-ui.css?v=7",
+  "/To-Do/trace-ui.css?v=8",
   "/To-Do/config.js?v=1.0.0",
   "/To-Do/app.js?v=1.0.4",
   "/To-Do/interaction-fix.js?v=1.0.2",
