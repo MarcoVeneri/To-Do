@@ -121,3 +121,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--trace-blue)!imp
  #activeList .taskRow,#activeList .taskRow.urgent{border:1px solid var(--desk-border)!important;border-radius:12px!important;background:var(--desk-soft)!important;min-height:60px!important}
  #activeList .taskRow:last-child{border-bottom:1px solid var(--desk-border)!important}
 }
+
+/* Mobile dark mode: neutral iOS-inspired surfaces, priority by stripe only. */
+@media (max-width:779px) and (prefers-color-scheme:dark){
+ :root{--trace-bg:#0d0e11;--trace-panel:#1c1e24;--trace-text:#f2f3f5;--trace-muted:#a1a8b5;--trace-line:#30323b;--trace-soft:#292c34;--trace-head:#15171c;--trace-blue:#83b2ff;--trace-green:#58c895;--trace-red:#ff646b;--trace-redbg:var(--trace-panel);--trace-greenbg:#24392f}
+ .todoSection,.completedSection{box-shadow:none!important;border-color:var(--trace-line)!important}
+ .todoSection:before,.completedHead{background:#242730!important;color:var(--trace-text)!important}
+ .header .subtitle,.header .syncStatus,.header h1:after{color:var(--trace-muted)!important}
+ #activeList .taskRow,#activeList .taskRow.urgent{background:var(--trace-panel)!important;border-bottom-color:var(--trace-line)!important}
+ #activeList .taskRow::after{left:6px!important;width:3px!important;height:25px!important}
+ #activeList .taskRow{padding-left:17px!important}
+ #activeList .taskRow .checkCircle{border-color:#58c895!important;color:#58c895!important}
+ .addRow,body.noteEntryActive .addRow{box-shadow:0 6px 24px #0005!important}
+ .addRow input:focus{outline-color:#83b2ff!important}
+ .addRow .addBtn,.primaryBtn{background:#2866cf!important}
+}
